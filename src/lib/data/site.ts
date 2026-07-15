@@ -12,11 +12,11 @@ function publicAsset(path: string) {
 
 export const profile = {
   fullName: "Muthama Francis Musau",
-  shortName: "Muthama Francis",
-  title: "Software developer",
+  shortName: "Hi I'm Francis",
+  title: " a Digital Marketer & Data Analyst",
   headline:
-    "I'm a full-stack developer passionate about technology that solves real-world problems. I also work with data analytics and enjoy building dependable products.",
-  bio: "My solutions range from different spaces from personal projects and hackathon-winning MVPs to systems currently scaling with real users.",
+    "I'm a creative Computer Science graduate specializing in Data Analytics and Digital Marketing. I transform marketing data into actionable insights to improve customer engagement.",
+  bio: "I blend technical proficiency in Python and automation with a passion for digital storytelling. I have a proven track record of driving community growth and backing campaigns with actionable insights.",
   email: "francisfrancs02@gmail.com",
   phoneDisplay: "+254 769 892 579",
   phoneWa: "254769892579",
@@ -60,8 +60,8 @@ export const projects: Project[] = [
     title: "Ramani.ai",
     tagline: "Event safety & emergency coordination",
     description:
-      "Hackathon-winning startup direction: a full-stack platform that improves incident response and communication during events — clearer roles, faster coordination, and safer crowds.",
-    tech: ["Full-stack", "Startup MVP", "Realtime UX"],
+      "Co-developed an AI-powered event safety platform and hackathon winner. It improves incident response and communication during events.",
+    tech: ["AI", "Startup MVP", "Hackathon Winner"],
     image: publicAsset("/assets/images/ramaniai.png"),
     badge: "Startup · Hackathon winner",
     links: [
@@ -71,6 +71,16 @@ export const projects: Project[] = [
         external: true,
       },
     ],
+  },
+  {
+    slug: "python-automation",
+    title: "Python Marketing Data Automation",
+    tagline: "Automated Data Reporting",
+    description:
+      "Built an automated Python reporting pipeline using Pandas to clean datasets, calculate KPIs and generate business reports that can be used to give insights.",
+    tech: ["Python", "Pandas", "Data Analytics"],
+    image: publicAsset("/assets/images/campusfindai.png"), // Using existing asset placeholder
+    links: [],
   },
   {
     slug: "chaiconnect",
@@ -90,12 +100,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "banking-api",
-    title: "Banking Transaction API",
-    tagline: "Secure, scalable transaction core",
+    slug: "transitrack",
+    title: "TransiTrack",
+    tagline: "Transport management platform",
     description:
-      "A secure backend banking-style transaction system focused on processing flows, API structure, and a foundation that can grow with traffic and compliance needs.",
-    tech: ["Node.js", "PostgreSQL", "API design"],
+      "Developed a full-stack transport management platform with analytics dashboards.",
+    tech: ["Node.js", "PostgreSQL", "Analytics"],
     image: publicAsset("/assets/transitrack_img3.png"),
     links: [
       {
@@ -106,27 +116,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "campusfind",
-    title: "CampusFind",
-    tagline: "Institutional Lost & found System",
-    description:
-      "A centralized lost-and-found platform initially built for students to report lost items and recover found items faster.",
-    tech: ["Web app", "Community"],
-    image: publicAsset("/assets/images/campusfindai.png"),
-    links: [
-      {
-        label: "Live app",
-        href: "https://campus-findai.lovable.app/",
-        external: true,
-      },
-    ],
-  },
-  {
     slug: "orientation",
     title: "Orientation App",
     tagline: "Smoother university onboarding",
     description:
-      "A mobile onboarding and information platform that helps new students find resources, navigate campus life, and stay informed during orientation — built for clarity on small screens.",
+      "Co-developed a platform orientation app serving 750+ students. Helps new students find resources and navigate campus life.",
     tech: ["Flutter", "Mobile Dev"],
     image: publicAsset("/assets/transitrack_img5.png"),
     links: [
@@ -143,15 +137,15 @@ export const education = [
   {
     institution: "Daystar University",
     href: "https://www.daystar.ac.ke/",
-    credential: "B.Sc. Computer Science",
-    period: "Expected Graduation Nov 2026",
-    detail: "Coursework and projects focused on software engineering, systems design, and data.",
+    credential: "Bachelor of Applied Computer Science",
+    period: "Awaiting Graduation Nov 2026",
+    detail: "Specializing in Data Analytics.",
   },
   {
     institution: "Olkejuado High School",
     href: "https://olkejuadohigh.ac.ke/",
-    credential: "Secondary education",
-    period: "2018 – Apr 2022",
+    credential: "Kenya Certificate of Secondary Education (K.C.S.E)",
+    period: "Jan 2018 – Apr 2022",
     detail: "Grade: A-",
   },
 ] as const;
@@ -166,17 +160,19 @@ export type Certification = {
 
 export const certifications: Certification[] = [
   {
-    name: "Data and AI Certificate",
-    issuer: "CyberShujaa",
+    name: "Data & AI Certificate",
+    issuer: "Cyber Shujaa",
     issuerHref: "https://cybershujaa.co.ke/",
-    skills: "Python · Power BI",
-    period: "Sep 2025 - Dec 2025",
   },
   {
     name: "Software Development Certificate",
-    issuer: "Modcom Institute",
+    issuer: "Modcom Institute of Technology",
     issuerHref: "https://modcom.co.ke/",
-    period: "May 2022 – Aug 2022",
+  },
+  {
+    name: "Child Protection & Safeguarding",
+    issuer: "Compassion International",
+    issuerHref: "https://www.compassion.com/",
   },
   {
     name: "Lead Today Certificate",
@@ -187,47 +183,58 @@ export const certifications: Certification[] = [
 
 export const experience = [
   {
-    role: "Software & Operations Attachee",
-    company: "Easy Coach Kenya",
+    role: "Data Analytics & Operations Attachee",
+    company: "Easy Coach Ltd",
     companyHref: "https://easycoachkenya.com/",
-    period: "Sep 2024 – Dec 2025",
+    period: "Sep 2025 – Jan 2026",
     bullets: [
-      "Collected daily operational data and prepared manifest reports for leadership.",
-      "Analyzed passenger and route data to support operational decisions under pressure.",
-      "Strengthened reporting discipline and stakeholder communication across shifts.",
+      "Built an automation script to reduce manual reporting and improve reporting accuracy.",
+      "Collected, cleaned and analysed operational datasets to uncover business insights.",
+      "Generated daily reports to support management in making business decisions.",
+      "Collaborated with the customer engagement team to translate customer data into actionable recommendations.",
     ],
   },
   {
-    role: "Software Developer",
-    company: "Daystar IT Association",
+    role: "PR & Social Media Manager",
+    company: "Daystar Information Technology Association",
     companyHref: "https://dita.co.ke/",
-    period: "Apr 2023 – Apr 2025",
+    period: "Apr 2024 – May 2025",
     bullets: [
-      "Built mobile experiences (including the Orientation App) for student onboarding.",
-      "Documented releases, coordinated deployments, and improved automated test coverage.",
-      "Collaborated with student leaders and faculty to prioritize roadmap items.",
+      "Led university technology events through digital campaigns.",
+      "Designed promotional materials and engaged student communities.",
+      "Helped onboard over 750 students through digital initiatives.",
+    ],
+  },
+  {
+    role: "Social Media & Graphics Design Volunteer",
+    company: "TechMindsetAI Africa",
+    companyHref: "#",
+    period: "Volunteer",
+    bullets: [
+      "Designed engaging graphics and digital content for AI education initiatives.",
+      "Supported social media campaigns and community engagement.",
+      "Collaborated with teams to maintain consistent branding.",
     ],
   },
 ] as const;
 
 export const sideQuests = [
   {
-    title: "What my Computer Science Degree has made me.",
-    body: "Being a techie has put me in positions to build. I was pushed to see problems first and beyond to create solutions into being. Making me feel like a mini-God.",
+    title: "Measurable Science in Marketing",
+    body: "I believe that effective marketing is built on a foundation of data. My technical proficiency in Python and automation allows me to approach digital marketing as a measurable science, ensuring every campaign is backed by actionable insights.",
   },
   {
-    title: "Hackathons have honestly been a forcing function.",
-    body: "I use compressed timelines to validate ideas, create MVPs, and learn from judges and peers.",
+    title: "Community Growth & Digital Storytelling",
+    body: "Beyond the technical side, I have a proven track record of driving community growth through digital initiatives. My work as a PR & Social Media Manager and volunteer graphic designer has sharpened my skills in maintaining a consistent and compelling brand voice.",
   },
   {
-    title: "Community impact building.",
-    body: "I believe the tools we build should bring impact and as a student I have made impact to students through solutions like  th eorientation app, campus lost-and-found.",
+    title: "AI-Driven Innovation",
+    body: "I thrive in fast-paced environments where emerging technologies are used to solve real-world problems. Winning the MPESA X GOMYCODE 'Money in Motion' Hackathon proved my commitment to AI-driven innovation.",
   },
   {
-    title: "Leadership in technical communities",
-    body: "Taking up Leadership positions, Mentoring peers, running practical workshops, and helping teams translate fuzzy problems into buildable solutions works like magic to growth.",
+    title: "Creative and Technical Blend",
+    body: "I bring a unique blend of creativity, technical skill, and work ethic. I'm always eager to leverage my background to elevate digital presence and optimize for maximum engagement.",
   },
-  
 ] as const;
 
 export type TechIcon = {

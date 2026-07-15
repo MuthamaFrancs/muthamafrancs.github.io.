@@ -20,7 +20,7 @@ export default function HomePage() {
       <main id="main">
         <HeroSection />
         <ProjectsAchievementsSection />
-        <TechArsenalSection />
+        {/*<TechArsenalSection />*/}
         <CareerRoadmapSection />
         <SideQuestsSection />
         <ConnectSection />
