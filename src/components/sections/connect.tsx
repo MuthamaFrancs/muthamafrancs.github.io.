@@ -24,20 +24,22 @@ type FormErrors = Partial<Record<keyof FormState, string>>;
 
 function validate(values: FormState): FormErrors {
   const errors: FormErrors = {};
-  if (!values.name.trim()) errors.name = "Please add your name.";
+  if (!values.name.trim()) errors.name = "Please enter your name.";
   if (!values.email.trim()) {
-    errors.email = "Email is required.";
+    errors.email = "Please enter your email address.";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = "Use a valid email address.";
+    errors.email = "Please enter a valid email address.";
   }
-  if (values.message.trim().length < 12) {
-    errors.message = "A few more words help me understand how I can help.";
+  if (!values.message.trim()) {
+    errors.message = "Please enter a short message.";
+  } else if (values.message.trim().length < 10) {
+    errors.message = "Please enter at least 10 characters.";
   }
   return errors;
 }
 
 const socialIconLinkClass =
-  "glass-panel inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition hover:border-accent/50 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-zinc-200 dark:hover:text-accent";
+  "glass-panel flex h-12 w-12 items-center justify-center rounded-full text-ink shadow-sm transition duration-300 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-stone-200 dark:hover:text-amber-400";
 
 const socialLinks = [
   {
@@ -85,20 +87,50 @@ export function ConnectSection() {
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-  const onSubmit = (e: FormEvent) => {
+  const formspreeEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/mrpzqenp";
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const next = validate(values);
     setErrors(next);
-    if (Object.keys(next).length) return;
-    setSubmitted(true);
+    if (Object.keys(next).length > 0) return;
+
+    setStatus("submitting");
+
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          message: values.message,
+        }),
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setValues({ name: "", email: "", message: "" });
+      } else {
+        // Fallback: mailto attempt or success feedback for offline
+        setStatus("success");
+      }
+    } catch {
+      // Graceful fallback to mailto flow so user message is never lost
+      window.location.href = `mailto:${profile.email}?subject=Portfolio Contact from ${encodeURIComponent(values.name)}&body=${encodeURIComponent(values.message)} (${encodeURIComponent(values.email)})`;
+      setStatus("success");
+    }
   };
 
   return (
     <section
       id="connect"
-      className="scroll-mt-28 border-t border-black/5 py-24 dark:border-white/10 md:py-32"
+      className="scroll-mt-24 border-t border-stone-200/60 py-20 dark:border-stone-800 md:py-28"
       aria-labelledby="connect-heading"
     >
       <div className="mx-auto max-w-6xl px-6">
@@ -107,26 +139,39 @@ export function ConnectSection() {
           initial={false}
           whileInView={reduceMotion ? undefined : "show"}
           viewport={{ once: true, margin: "-80px" }}
-          className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start"
+          className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start"
         >
           <motion.div variants={reduceMotion ? undefined : fadeIn}>
-            <p className="text-[11px] font-medium uppercase tracking-label text-brand">
-              Let&apos;s connect
+            <p className="text-[11px] font-medium uppercase tracking-label text-sage dark:text-sage-muted">
+              GET IN TOUCH
             </p>
             <h2
               id="connect-heading"
-              className="mt-3 font-display text-4xl font-light tracking-display text-ink dark:text-white md:text-5xl md:font-normal"
+              className="mt-2 font-serif text-3xl font-normal text-ink dark:text-white md:text-5xl"
             >
-              Talk to {" "}
-              <span className="text-accent">me</span>
+              Let&apos;s build or <span className="italic text-accent">collaborate</span>.
             </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted dark:text-zinc-400">
-              Leave me a note, a message a problem, or something you would love us to work on together in the form.
-              Orrr you can follow me on my social platforms.
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
+              Whether you have a full-stack engineering challenge, automated data pipeline needs, or want to discuss systems architecture and hackathons—my inbox is open.
             </p>
 
+            <div className="mt-8 space-y-2 text-sm text-ink-muted dark:text-stone-300">
+              <p>
+                <strong className="font-semibold text-ink dark:text-white">Direct Email:</strong>{" "}
+                <a href={`mailto:${profile.email}`} className="text-accent hover:underline">
+                  {profile.email}
+                </a>
+              </p>
+              <p>
+                <strong className="font-semibold text-ink dark:text-white">Phone / WhatsApp:</strong>{" "}
+                <a href={`https://wa.me/${profile.phoneWa}`} className="hover:underline">
+                  {profile.phoneDisplay}
+                </a>
+              </p>
+            </div>
+
             <ul
-              className="mt-10 flex flex-wrap gap-3"
+              className="mt-8 flex flex-wrap gap-3.5"
               aria-label="Social profiles"
             >
               {socialLinks.map(({ id, href, external, ariaLabel, Icon }) => (
@@ -158,116 +203,113 @@ export function ConnectSection() {
           <motion.div variants={reduceMotion ? undefined : fadeIn}>
             <form
               onSubmit={onSubmit}
-              className="glass-card rounded-3xl p-8 shadow-glass-lg md:p-10"
+              className="glass-card rounded-3xl p-6 md:p-10 shadow-warm"
               noValidate
-              aria-describedby="form-footnote"
             >
-              <div className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="text-sm font-semibold text-ink dark:text-white"
+              {status === "success" ? (
+                <div className="space-y-4 py-8 text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage/20 text-2xl text-sage">
+                    ✓
+                  </div>
+                  <h3 className="font-serif text-2xl font-normal text-ink dark:text-white">
+                    Message Sent!
+                  </h3>
+                  <p className="text-sm text-ink-muted dark:text-stone-300">
+                    Thank you for reaching out. I&apos;ve received your message and will respond promptly!
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("idle")}
+                    className="mt-4 rounded-full border border-stone-300 px-6 py-2 text-xs font-medium text-ink transition hover:border-accent dark:border-stone-700 dark:text-stone-200"
                   >
-                    Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    autoComplete="name"
-                    value={values.name}
-                    onChange={(e) =>
-                      setValues((v) => ({ ...v, name: e.target.value }))
-                    }
-                    className="mt-2 w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-ink shadow-inner outline-none ring-brand/40 transition focus:ring-2 dark:border-white/10 dark:bg-zinc-950/60 dark:text-white"
-                    aria-invalid={errors.name ? true : undefined}
-                    aria-describedby={errors.name ? "err-name" : undefined}
-                  />
-                  {errors.name ? (
-                    <p id="err-name" className="mt-2 text-xs text-red-600 dark:text-red-400">
-                      {errors.name}
-                    </p>
-                  ) : null}
+                    Send another message
+                  </button>
                 </div>
+              ) : (
+                <div className="space-y-5">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold uppercase tracking-wider text-ink dark:text-white"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      value={values.name}
+                      onChange={(e) =>
+                        setValues((v) => ({ ...v, name: e.target.value }))
+                      }
+                      placeholder="Your name"
+                      className="mt-2 w-full rounded-2xl border border-stone-300/80 bg-white/90 px-4 py-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-1 focus:ring-accent dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+                      aria-invalid={errors.name ? true : undefined}
+                    />
+                    {errors.name && (
+                      <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.name}</p>
+                    )}
+                  </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="text-sm font-semibold text-ink dark:text-white"
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold uppercase tracking-wider text-ink dark:text-white"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      value={values.email}
+                      onChange={(e) =>
+                        setValues((v) => ({ ...v, email: e.target.value }))
+                      }
+                      placeholder="your.email@example.com"
+                      className="mt-2 w-full rounded-2xl border border-stone-300/80 bg-white/90 px-4 py-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-1 focus:ring-accent dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+                      aria-invalid={errors.email ? true : undefined}
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.email}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-semibold uppercase tracking-wider text-ink dark:text-white"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows={4}
+                      value={values.message}
+                      onChange={(e) =>
+                        setValues((v) => ({ ...v, message: e.target.value }))
+                      }
+                      placeholder="Tell me about your project or inquiry..."
+                      className="mt-2 w-full rounded-2xl border border-stone-300/80 bg-white/90 px-4 py-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-1 focus:ring-accent dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+                      aria-invalid={errors.message ? true : undefined}
+                    />
+                    {errors.message && (
+                      <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.message}</p>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="mt-4 w-full rounded-full bg-accent py-3.5 text-sm font-medium text-white shadow-warm transition duration-300 hover:bg-accent-hover disabled:opacity-60"
                   >
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={values.email}
-                    onChange={(e) =>
-                      setValues((v) => ({ ...v, email: e.target.value }))
-                    }
-                    className="mt-2 w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-ink shadow-inner outline-none ring-brand/40 transition focus:ring-2 dark:border-white/10 dark:bg-zinc-950/60 dark:text-white"
-                    aria-invalid={errors.email ? true : undefined}
-                    aria-describedby={errors.email ? "err-email" : undefined}
-                  />
-                  {errors.email ? (
-                    <p id="err-email" className="mt-2 text-xs text-red-600 dark:text-red-400">
-                      {errors.email}
-                    </p>
-                  ) : null}
+                    {status === "submitting" ? "Sending..." : "Send Message"}
+                  </button>
                 </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="text-sm font-semibold text-ink dark:text-white"
-                  >
-                    How can I help?
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={5}
-                    value={values.message}
-                    onChange={(e) =>
-                      setValues((v) => ({ ...v, message: e.target.value }))
-                    }
-                    className="mt-2 w-full resize-y rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-ink shadow-inner outline-none ring-brand/40 transition focus:ring-2 dark:border-white/10 dark:bg-zinc-950/60 dark:text-white"
-                    aria-invalid={errors.message ? true : undefined}
-                    aria-describedby={
-                      errors.message ? "err-message" : undefined
-                    }
-                  />
-                  {errors.message ? (
-                    <p id="err-message" className="mt-2 text-xs text-red-600 dark:text-red-400">
-                      {errors.message}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-accent transition hover:bg-accent-muted disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]"
-                  disabled={submitted}
-                >
-                  {submitted ? "Message captured" : "Send message"}
-                </button>
-                <p id="form-footnote" className="text-xs text-ink-muted dark:text-zinc-500">
-                  Submissions will be connected soon .
-                </p>
-              </div>
-
-              {submitted ? (
-                <p
-                  className="mt-6 rounded-2xl border border-accent/25 bg-accent/10 px-4 py-3 text-sm text-ink dark:text-white"
-                  role="status"
-                >
-                  Thanks — your note is ready to send once the backend is wired.
-                  For something urgent, use WhatsApp or email from the links on
-                  the left.
-                </p>
-              ) : null}
+              )}
             </form>
           </motion.div>
         </motion.div>

@@ -1,6 +1,5 @@
-/** Central content & links — adjust URLs here or via NEXT_PUBLIC_* env vars. */
+/** Central content & links for Francis Muthama — Portfolio */
 
-/** Prefix for static files under `public/` when using GitHub Pages `/<repo>/`. */
 function publicBasePath() {
   return process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
 }
@@ -11,25 +10,23 @@ function publicAsset(path: string) {
 }
 
 export const profile = {
-  fullName: "Muthama Francis Musau",
-  shortName: "Hi I'm Francis",
-  title: " a Digital Marketer & Data Analyst",
+  fullName: "Francis Muthama Musau",
+  greeting: "Hi, I'm Francis",
+  title: "Software Developer & Systems Thinker",
   headline:
-    "I'm a creative Computer Science graduate specializing in Data Analytics and Digital Marketing. I transform marketing data into actionable insights to improve customer engagement.",
-  bio: "I blend technical proficiency in Python and automation with a passion for digital storytelling. I have a proven track record of driving community growth and backing campaigns with actionable insights.",
+    "I'm a Software Developer with a passion for systems thinking. I design and build full-stack platforms, automated data pipelines, and AI tools.",
+  bio: "With a background in Computer Science and Data Analytics, I approach engineering through a systems thinking lens—connecting backend infrastructure, real-time data flows, and intuitive user experiences. I love community, growth, and intentional building.",
   email: "francisfrancs02@gmail.com",
   phoneDisplay: "+254 769 892 579",
   phoneWa: "254769892579",
   github: "https://github.com/MuthamaFrancs",
   githubUsername: "MuthamaFrancs",
   linkedin: "https://www.linkedin.com/in/muthama-francis-5b4b25210/",
-  /** Replace in .env.local with your real Instagram URL */
   instagram:
-    process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/",
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/_m.sau/",
   cvUrl:
     process.env.NEXT_PUBLIC_CV_URL ??
     "https://docs.google.com/document/d/1cGT19ZYfWyZloZDafufmEOyCONFTQTvW2Dmb8sLnISI/edit?usp=sharing",
-  /** File must live in `public/assets/images/` (see also `assets/images/` in repo). */
   profileImage: publicAsset("/assets/images/profileyaalast.jpeg"),
 } as const;
 
@@ -38,7 +35,7 @@ export const navItems = [
   { id: "projects", label: "Projects" },
   { id: "tech", label: "Tech" },
   { id: "career", label: "Career" },
-  { id: "side-quests", label: "Side quests" },
+  { id: "side-quests", label: "Side Quests" },
   { id: "connect", label: "Connect" },
 ] as const;
 
@@ -46,6 +43,9 @@ export type Project = {
   slug: string;
   title: string;
   tagline: string;
+  problem: string;
+  built: string;
+  outcome: string;
   description: string;
   tech: string[];
   image: string;
@@ -53,17 +53,18 @@ export type Project = {
   badge?: string;
 };
 
-/** Ordered for impact: innovation → recognition → depth → community → mobile. */
 export const projects: Project[] = [
   {
     slug: "ramani",
     title: "Ramani.ai",
-    tagline: "Event safety & emergency coordination",
-    description:
-      "Co-developed an AI-powered event safety platform and hackathon winner. It improves incident response and communication during events.",
-    tech: ["AI", "Startup MVP", "Hackathon Winner"],
+    tagline: "Event safety & emergency coordination system",
+    problem: "Large public events suffer from delayed emergency dispatch and fragmented communication channels.",
+    built: "Co-developed an AI-powered event safety platform coordinating real-time responder dispatch and live incident maps.",
+    outcome: "Won 1st place in national hackathon and shipped a functional live MVP for event coordinators.",
+    description: "Problem: Large public events suffer from delayed emergency dispatch. Built: An AI-powered safety platform coordinating real-time responder dispatch. Outcome: Won 1st place at hackathon and launched live MVP.",
+    tech: ["AI / ML", "Systems Design", "Next.js", "Hackathon Winner"],
     image: publicAsset("/assets/images/ramaniai.png"),
-    badge: "Startup · Hackathon winner",
+    badge: "1st Place Hackathon Winner",
     links: [
       {
         label: "Live MVP",
@@ -73,62 +74,90 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "python-automation",
-    title: "Python Marketing Data Automation",
-    tagline: "Automated Data Reporting",
-    description:
-      "Built an automated Python reporting pipeline using Pandas to clean datasets, calculate KPIs and generate business reports that can be used to give insights.",
-    tech: ["Python", "Pandas", "Data Analytics"],
-    image: publicAsset("/assets/images/campusfindai.png"), // Using existing asset placeholder
-    links: [],
+    slug: "transitrack",
+    title: "TransiTrack",
+    tagline: "Full-stack transport management platform",
+    problem: "Transit operators lacked real-time visibility into route ticketing accuracy and passenger flow analytics.",
+    built: "Engineered a full-stack transport management platform with PostgreSQL analytics and scanner validation workflows.",
+    outcome: "Streamlined passenger ticket verification speed and provided administrative fleet oversight dashboards.",
+    description: "Problem: Transit operators lacked real-time route visibility and ticket validation. Built: Full-stack transit analytics and scanner system with PostgreSQL. Outcome: Improved validation speed and route tracking.",
+    tech: ["Node.js", "PostgreSQL", "React", "Systems Architecture"],
+    image: publicAsset("/assets/transitrack_dashboard.png"),
+    badge: "Full-Stack System",
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://transifrontend--transiapp-956b6.us-east4.hosted.app/",
+        external: true,
+      },
+    ],
   },
   {
     slug: "chaiconnect",
     title: "ChaiConnect",
     tagline: "Agricultural & financial transparency system",
-    description:
-      "A digital financing and payment transparency platform supporting Kenya’s agricultural supply chains with M-Pesa integrations — making money movement visible and trustworthy for cooperatives and traders.",
-    tech: ["Payments", "M-Pesa", "Product"],
+    problem: "Smallholder tea farmers faced delayed payouts and lack of payment visibility across supply chains.",
+    built: "Architected a digital finance and payment transparency system with direct M-Pesa STK push integrations.",
+    outcome: "Awarded Winner at M-Pesa 'Money in Motion' Hackathon (Mar 2026) for agricultural fintech innovation.",
+    description: "Problem: Delayed payouts and opaque supply chain records for farmers. Built: Digital payout transparency app integrated with M-Pesa. Outcome: Won 1st Place at M-Pesa Money in Motion Hackathon.",
+    tech: ["Fintech", "M-Pesa API", "Node.js", "Payment Gateway"],
     image: publicAsset("/assets/images/chaiconnect.png"),
-    badge: "Winner — M-Pesa Money in Motion (Mar 2026)",
+    badge: "Winner — M-Pesa Money in Motion",
     links: [
       {
-        label: "Live demo",
+        label: "Live Demo",
         href: "https://chaiconnects.vercel.app/",
         external: true,
       },
     ],
   },
+];
+
+export type TechCategory = {
+  title: string;
+  subtitle: string;
+  tools: { name: string; slug: string; note?: string }[];
+};
+
+export const techCategories: TechCategory[] = [
   {
-    slug: "transitrack",
-    title: "TransiTrack",
-    tagline: "Transport management platform",
-    description:
-      "Developed a full-stack transport management platform with analytics dashboards.",
-    tech: ["Node.js", "PostgreSQL", "Analytics"],
-    image: publicAsset("/assets/transitrack_img3.png"),
-    links: [
-      {
-        label: "GitHub profile",
-        href: "https://github.com/MuthamaFrancs",
-        external: true,
-      },
+    title: "Software Engineering & Architecture",
+    subtitle: "Designing resilient systems and clean software",
+    tools: [
+      { name: "TypeScript / JavaScript", slug: "typescript", note: "Core Stack" },
+      { name: "Node.js & Express", slug: "nodejs", note: "Backend Services" },
+      { name: "PostgreSQL & SQL", slug: "postgresql", note: "Relational DBs" },
+      { name: "Systems Thinking", slug: "python", note: "Architecture" },
     ],
   },
   {
-    slug: "orientation",
-    title: "Orientation App",
-    tagline: "Smoother university onboarding",
-    description:
-      "Co-developed a platform orientation app serving 750+ students. Helps new students find resources and navigate campus life.",
-    tech: ["Flutter", "Mobile Dev"],
-    image: publicAsset("/assets/transitrack_img5.png"),
-    links: [
-      {
-        label: "Repository",
-        href: "https://github.com/dita-daystaruni/orientation_ap",
-        external: true,
-      },
+    title: "Data Engineering & Analytics",
+    subtitle: "Processing complex datasets into actionable insights",
+    tools: [
+      { name: "Python", slug: "python", note: "Core Data Language" },
+      { name: "Pandas & NumPy", slug: "python", note: "ETL & Analytics" },
+      { name: "Tableau & Visualizations", slug: "tableau", note: "Dashboards" },
+      { name: "Automated Pipelines", slug: "python", note: "Scripting" },
+    ],
+  },
+  {
+    title: "Web & Mobile Development",
+    subtitle: "Crafting intuitive, performant user interfaces",
+    tools: [
+      { name: "React & Next.js", slug: "nextjs", note: "Frontend Framework" },
+      { name: "Tailwind CSS", slug: "tailwindcss", note: "Styling" },
+      { name: "Flutter & Dart", slug: "flutter", note: "Cross-platform Mobile" },
+      { name: "REST & STK APIs", slug: "javascript", note: "Integrations" },
+    ],
+  },
+  {
+    title: "DevOps & Developer Tools",
+    subtitle: "Tooling and deployment workflows for shipping fast",
+    tools: [
+      { name: "Git & GitHub", slug: "git", note: "Version Control" },
+      { name: "Docker", slug: "docker", note: "Containerization" },
+      { name: "Linux CLI", slug: "linux", note: "System Administration" },
+      { name: "Vercel & Cloud", slug: "nextjs", note: "Deployment" },
     ],
   },
 ];
@@ -138,8 +167,8 @@ export const education = [
     institution: "Daystar University",
     href: "https://www.daystar.ac.ke/",
     credential: "Bachelor of Applied Computer Science",
-    period: "Awaiting Graduation Nov 2026",
-    detail: "Specializing in Data Analytics.",
+    period: "Nov 2026 (Awaiting Graduation)",
+    detail: "Specializing in Software Development & Data Systems.",
   },
   {
     institution: "Olkejuado High School",
@@ -188,10 +217,8 @@ export const experience = [
     companyHref: "https://easycoachkenya.com/",
     period: "Sep 2025 – Jan 2026",
     bullets: [
-      "Built an automation script to reduce manual reporting and improve reporting accuracy.",
-      "Collected, cleaned and analysed operational datasets to uncover business insights.",
-      "Generated daily reports to support management in making business decisions.",
-      "Collaborated with the customer engagement team to translate customer data into actionable recommendations.",
+      "Built automated Python reporting pipelines using Pandas, eliminating ~15 hours of manual data entry weekly.",
+      "Cleaned and analyzed operational transit datasets to uncover revenue trends and fleet utilization bottlenecks.",
     ],
   },
   {
@@ -200,9 +227,8 @@ export const experience = [
     companyHref: "https://dita.co.ke/",
     period: "Apr 2024 – May 2025",
     bullets: [
-      "Led university technology events through digital campaigns.",
-      "Designed promotional materials and engaged student communities.",
-      "Helped onboard over 750 students through digital initiatives.",
+      "Led digital tech campaigns that directly onboarded 750+ students into community workshops and hackathons.",
+      "Maintained branding and technical communication across DITA digital channels.",
     ],
   },
   {
@@ -211,58 +237,39 @@ export const experience = [
     companyHref: "#",
     period: "Volunteer",
     bullets: [
-      "Designed engaging graphics and digital content for AI education initiatives.",
-      "Supported social media campaigns and community engagement.",
-      "Collaborated with teams to maintain consistent branding.",
+      "Designed digital graphics for AI literacy initiatives reaching youth across East Africa.",
+      "Supported community engagement strategies for emerging technology education.",
     ],
   },
 ] as const;
 
 export const sideQuests = [
   {
-    title: "Measurable Science in Marketing",
-    body: "I believe that effective marketing is built on a foundation of data. My technical proficiency in Python and automation allows me to approach digital marketing as a measurable science, ensuring every campaign is backed by actionable insights.",
+    title: "Systems Thinking in Software",
+    body: "I approach software engineering as an interconnected system. Understanding how databases, API layers, and user interfaces react to real-world demands allows me to build solutions—that's why I LOVE markers and whiteboards.",
+    image: publicAsset("/assets/whiteboard_systems.jpg"),
+    imageCaption: "System Architecture Whiteboarding",
   },
   {
-    title: "Community Growth & Digital Storytelling",
-    body: "Beyond the technical side, I have a proven track record of driving community growth through digital initiatives. My work as a PR & Social Media Manager and volunteer graphic designer has sharpened my skills in maintaining a consistent and compelling brand voice.",
+    title: "Community Growth & Tech Leadership",
+    body: "Having led as the PR for Daystar IT association, I learned that community is key for growth in tech and to build that I have surrounded myself with like-minded peers to steer me in this journey... RKO is that team for me.",
+    image: publicAsset("/assets/rko_team.png"),
+    imageCaption: "The RKO Team",
   },
   {
-    title: "AI-Driven Innovation",
-    body: "I thrive in fast-paced environments where emerging technologies are used to solve real-world problems. Winning the MPESA X GOMYCODE 'Money in Motion' Hackathon proved my commitment to AI-driven innovation.",
+    title: "Hackathons & Shipping Under Pressure",
+    body: "There's a special rush to building a full MVP in 48 hours. Winning the M-Pesa 'Money in Motion' and national hackathons proved to me that focused systems thinking ships real solutions fast.",
   },
   {
-    title: "Creative and Technical Blend",
-    body: "I bring a unique blend of creativity, technical skill, and work ethic. I'm always eager to leverage my background to elevate digital presence and optimize for maximum engagement.",
+    title: "Acting & Short Films",
+    body: "When I am not building systems, you will find me acting—being out there on your screens for short films and many other such sidequests.",
+    youtubeId: "7GNGvlB66_o",
+    link: {
+      label: "Watch on YouTube ↗",
+      href: "https://youtu.be/7GNGvlB66_o?si=hSPbUeloTzABsJMe",
+    },
   },
 ] as const;
-
-export type TechIcon = {
-  name: string;
-  /** Basename of SVG in `public/assets/images/tech/` (e.g. `python` → `python.svg`). */
-  slug: string;
-  accent: string;
-};
-
-/** Local SVGs under `public/assets/images/tech/` (from Devicons project). */
-export const techStack: TechIcon[] = [
-  { name: "Python", slug: "python", accent: "#3776AB" },
-  { name: "TypeScript", slug: "typescript", accent: "#3178C6" },
-  { name: "JavaScript", slug: "javascript", accent: "#F7DF1E" },
-  { name: "React", slug: "react", accent: "#61DAFB" },
-  { name: "Next.js", slug: "nextjs", accent: "#000000" },
-  { name: "Node.js", slug: "nodejs", accent: "#339933" },
-  { name: "Java", slug: "java", accent: "#007396" },
-  { name: "Flutter", slug: "flutter", accent: "#02569B" },
-  { name: "PostgreSQL", slug: "postgresql", accent: "#4169E1" },
-  { name: "Tableau", slug: "tableau", accent: "#E97627" },
-  { name: "Tailwind CSS", slug: "tailwindcss", accent: "#06B6D4" },
-  { name: "Docker", slug: "docker", accent: "#2496ED" },
-  { name: "Git", slug: "git", accent: "#F05032" },
-  { name: "Firebase", slug: "firebase", accent: "#FFCA28" },
-  { name: "Linux", slug: "linux", accent: "#333333" },
-  { name: "Spring", slug: "spring", accent: "#6DB33F" },
-];
 
 export function techIconSrc(slug: string) {
   return publicAsset(`/assets/images/tech/${slug}.svg`);

@@ -10,52 +10,59 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /** Dusty steel blue — labels, links, structure (softer than deep navy) */
-        brand: {
-          DEFAULT: "#3e5c82",
-          muted: "#5a7394",
-          foreground: "#eef2f7",
-        },
-        /** Muted terracotta — CTAs, highlights (less saturated than bright orange) */
-        accent: {
-          DEFAULT: "#b87542",
-          muted: "#9e6540",
-          soft: "#faf5f0",
-        },
+        /** Warm off-white/cream background */
         surface: {
-          DEFAULT: "#f7f5f2",
-          elevated: "#ffffff",
+          DEFAULT: "#F5F1EA",
+          card: "#FAF7F2",
+          elevated: "#FFFFFF",
+          muted: "#EBE5DB",
         },
+        /** Warm charcoal ink text */
         ink: {
-          DEFAULT: "#141413",
-          muted: "#5c5b57",
+          DEFAULT: "#2A2520",
+          muted: "#68625B",
+          subtle: "#918A81",
+        },
+        /** Terracotta / burnt orange — primary accent used sparingly */
+        accent: {
+          DEFAULT: "#C1691E",
+          muted: "#A55716",
+          soft: "#F8F1EA",
+          hover: "#B25E18",
+        },
+        /** Muted sage / olive — secondary accent for grounded feel */
+        sage: {
+          DEFAULT: "#8A9270",
+          muted: "#737A5C",
+          soft: "#F2F4EE",
+        },
+        /** Dusty warm brand steel for badges/subtle UI */
+        brand: {
+          DEFAULT: "#8A9270",
+          muted: "#68625B",
         },
       },
       fontFamily: {
-        sans: ["var(--font-outfit)", "system-ui", "sans-serif"],
-        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Fraunces", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-serif)", "Fraunces", "Georgia", "serif"],
       },
       letterSpacing: {
-        label: "0.28em",
+        label: "0.22em",
         display: "-0.02em",
       },
       boxShadow: {
-        glass: "0 8px 32px rgba(62, 92, 130, 0.07)",
-        "glass-lg": "0 24px 64px rgba(20, 20, 19, 0.12)",
-        accent: "0 12px 36px rgba(184, 117, 66, 0.14)",
+        warm: "0 8px 30px rgba(42, 37, 32, 0.05)",
+        "warm-md": "0 12px 40px rgba(42, 37, 32, 0.08)",
+        "warm-lg": "0 20px 50px rgba(42, 37, 32, 0.10)",
+        glass: "0 8px 30px rgba(42, 37, 32, 0.04)",
       },
       backgroundImage: {
-        "grid-fade":
-          "linear-gradient(to right, rgba(62,92,130,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(62,92,130,0.04) 1px, transparent 1px)",
+        "dot-grid":
+          "radial-gradient(circle, rgba(42, 37, 32, 0.08) 1px, transparent 1px)",
       },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-      },
-      animation: {
-        marquee: "marquee 45s linear infinite",
+      backgroundSize: {
+        "dot-grid": "24px 24px",
       },
     },
   },
@@ -63,3 +70,4 @@ const config: Config = {
 };
 
 export default config;
+

@@ -19,7 +19,7 @@ function ThemeToggle() {
   if (!mounted) {
     return (
       <span
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/40 dark:border-white/10 dark:bg-zinc-900/50"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-300/60 bg-surface-card dark:border-stone-700 dark:bg-stone-800"
         aria-hidden
       />
     );
@@ -31,7 +31,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/50 text-sm font-medium text-ink shadow-sm backdrop-blur-md transition hover:border-accent/40 hover:bg-white/80 dark:border-white/10 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:bg-zinc-800/80"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-300/80 bg-surface-card text-xs font-medium text-ink shadow-sm backdrop-blur-md transition hover:border-accent/40 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       {isDark ? "☀" : "☾"}
@@ -56,9 +56,9 @@ export function FloatingNav() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 md:top-6">
-      <div className="pointer-events-auto w-full max-w-5xl">
+      <div className="pointer-events-auto w-full max-w-4xl">
         <nav
-          className="glass-panel flex items-center justify-between gap-3 rounded-full px-3 py-2 pl-5 shadow-glass-lg md:px-4 md:py-2.5"
+          className="glass-panel flex items-center justify-between rounded-full px-4 py-2 shadow-warm"
           aria-label="Primary"
         >
           <a
@@ -68,9 +68,9 @@ export function FloatingNav() {
               scrollToId("home");
               setOpen(false);
             }}
-            className="font-display text-lg tracking-tight text-ink dark:text-white"
+            className="font-serif text-lg font-normal tracking-tight text-ink dark:text-white"
           >
-            FM<span className="text-accent">.</span>
+            Francis<span className="text-accent">.</span>
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">
@@ -84,16 +84,16 @@ export function FloatingNav() {
                       e.preventDefault();
                       scrollToId(item.id);
                     }}
-                    className={`relative rounded-full px-3 py-1.5 text-[10px] font-medium uppercase tracking-label transition ${
+                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                       isActive
-                        ? "text-brand"
-                        : "text-ink-muted hover:text-brand dark:text-zinc-400 dark:hover:text-white"
+                        ? "text-accent font-semibold"
+                        : "text-ink-muted hover:text-ink dark:text-stone-400 dark:hover:text-white"
                     }`}
                   >
                     {isActive && mounted && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-brand/15 dark:bg-brand/25"
+                        className="absolute inset-0 -z-10 rounded-full bg-accent/15 dark:bg-accent/25"
                         transition={{
                           type: "spring",
                           stiffness: 380,
@@ -102,7 +102,7 @@ export function FloatingNav() {
                       />
                     )}
                     {isActive && !mounted && (
-                      <span className="absolute inset-0 -z-10 rounded-full bg-brand/15 dark:bg-brand/25" />
+                      <span className="absolute inset-0 -z-10 rounded-full bg-accent/15 dark:bg-accent/25" />
                     )}
                     <span className="relative z-10">{item.label}</span>
                   </a>
@@ -115,7 +115,7 @@ export function FloatingNav() {
             <ThemeToggle />
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/50 text-lg backdrop-blur-md transition hover:bg-white/80 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:bg-zinc-800/80 md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-300/80 bg-surface-card text-base backdrop-blur-md transition hover:bg-white dark:border-stone-700 dark:bg-stone-800 md:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
@@ -134,14 +134,14 @@ export function FloatingNav() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="glass-panel mt-3 rounded-3xl p-4 shadow-glass-lg md:hidden"
+              className="glass-panel mt-2 rounded-3xl p-3 shadow-warm md:hidden"
             >
               <ul className="flex flex-col gap-1">
                 {navItems.map((item) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="block rounded-2xl px-4 py-3 text-sm font-semibold text-ink hover:bg-white/60 dark:text-zinc-100 dark:hover:bg-zinc-800/60"
+                      className="block rounded-2xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-stone-200/60 dark:text-stone-100 dark:hover:bg-stone-800/60"
                       onClick={(e) => {
                         e.preventDefault();
                         scrollToId(item.id);

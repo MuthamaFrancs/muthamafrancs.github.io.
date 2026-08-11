@@ -1,14 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
-/** Geometric sans in the spirit of the Athena specimen (wide, light–bold range). */
-const outfit = Outfit({
+/** Editorial serif for headlines (gives "storyteller" warmth) */
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-serif",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+});
+
+/** Clean grotesk for body & UI (gives "technically sharp" precision) */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
 const siteUrl =
@@ -16,7 +22,6 @@ const siteUrl =
   "https://muthamafrancs.github.io/portfolio/";
 
 const metadataBase = new URL(siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`);
-/** Public preview image for Open Graph, Twitter, messengers (same file as hero profile). */
 const ogProfileImage = new URL(
   "assets/images/profileyaalast.jpeg",
   metadataBase,
@@ -25,32 +30,32 @@ const ogProfileImage = new URL(
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "Muthama Francis Musau — Software Developer",
-    template: "%s · Muthama Francis Musau",
+    default: "Francis Muthama — Software Developer & Systems Thinker",
+    template: "%s · Francis Muthama",
   },
   description:
-    "Portfolio of Muthama Francis Musau — full-stack developer building fintech, education, and operations software. Hackathon winner, product-minded engineer.",
-  authors: [{ name: "Muthama Francis Musau" }],
+    "Portfolio of Francis Muthama — Software Developer with a deep love for systems thinking. Full-stack development, Python data pipelines, and hackathon-winning products.",
+  authors: [{ name: "Francis Muthama Musau" }],
   openGraph: {
-    title: "Muthama Francis Musau — Software Developer",
+    title: "Francis Muthama — Software Developer & Systems Thinker",
     description:
-      "Modern portfolio showcasing projects, experience, and engineering craft.",
+      "Grounded, technically sharp portfolio showcasing full-stack systems, data engineering, and shipped projects.",
     url: siteUrl,
-    siteName: "Muthama Francis Musau",
+    siteName: "Francis Muthama",
     locale: "en_KE",
     type: "website",
     images: [
       {
         url: ogProfileImage,
-        alt: "Muthama Francis Musau — profile photo",
+        alt: "Francis Muthama — profile photo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muthama Francis Musau — Full-stack Developer",
+    title: "Francis Muthama — Software Developer & Systems Thinker",
     description:
-      "Full-stack developer · fintech, education, and automation systems.",
+      "Software Developer & Systems Thinker · Full-stack platforms, Python data automation, hackathon wins, and community growth.",
     images: [ogProfileImage],
   },
   robots: { index: true, follow: true },
@@ -58,8 +63,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#141413" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F1EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#1C1917" },
   ],
 };
 
@@ -69,9 +74,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${inter.variable}`}>
       <body
-        className={`${outfit.variable} min-h-screen font-sans antialiased`}
+        className="min-h-screen bg-surface font-sans text-ink antialiased selection:bg-accent/20 selection:text-accent dark:bg-stone-900 dark:text-stone-100"
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
