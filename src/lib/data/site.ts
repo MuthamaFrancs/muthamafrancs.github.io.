@@ -127,7 +127,7 @@ export const techCategories: TechCategory[] = [
       { name: "TypeScript / JavaScript", slug: "typescript", note: "Core Stack" },
       { name: "Node.js & Express", slug: "nodejs", note: "Backend Services" },
       { name: "PostgreSQL & SQL", slug: "postgresql", note: "Relational DBs" },
-      { name: "Systems Thinking", slug: "python", note: "Architecture" },
+      { name: "Systems Thinking", slug: "brain", note: "Architecture" },
     ],
   },
   {
@@ -137,7 +137,7 @@ export const techCategories: TechCategory[] = [
       { name: "Python", slug: "python", note: "Core Data Language" },
       { name: "Pandas & NumPy", slug: "python", note: "ETL & Analytics" },
       { name: "Tableau & Visualizations", slug: "tableau", note: "Dashboards" },
-      { name: "Automated Pipelines", slug: "python", note: "Scripting" },
+      { name: "Automated Pipelines", slug: "pipeline", note: "Scripting" },
     ],
   },
   {

@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { techCategories } from "@/lib/data/site";
+import { techCategories, techIconSrc } from "@/lib/data/site";
 import { fadeIn, staggerContainer } from "@/lib/motion";
 import { useReducedMotionSafe } from "@/lib/hooks/use-reduced-motion-safe";
 
@@ -26,7 +27,7 @@ export function TechArsenalSection() {
             Tech <span className="italic text-accent">&</span> practical skills
           </h2>
           <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
-            Instead of a generic wall of logos, here is how I group and apply my tools across analysis, automation, marketing, and development.
+            Here are some of the fields I have interacted with and the tools used in the process ...
           </p>
         </header>
 
@@ -58,7 +59,13 @@ export function TechArsenalSection() {
                     key={tool.name}
                     className="inline-flex items-center gap-2 rounded-2xl border border-stone-300/60 bg-surface-card px-3.5 py-2 text-xs font-medium text-ink shadow-sm transition hover:border-accent/40 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    <Image
+                      src={techIconSrc(tool.slug)}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 shrink-0 object-contain dark:invert-[0.15]"
+                    />
                     <span>{tool.name}</span>
                     {tool.note && (
                       <span className="text-[10px] text-ink-muted/80 dark:text-stone-400 font-normal">
