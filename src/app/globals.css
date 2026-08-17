@@ -3,10 +3,6 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-}
-
-.dark {
   color-scheme: dark;
 }
 
@@ -21,12 +17,7 @@ html {
 }
 
 body {
-  @apply bg-surface text-ink antialiased font-sans;
-  background-color: #F5F1EA;
-}
-
-.dark body {
-  @apply bg-stone-900 text-stone-100;
+  @apply bg-stone-900 text-stone-100 antialiased font-sans;
   background-color: #1C1917;
 }
 

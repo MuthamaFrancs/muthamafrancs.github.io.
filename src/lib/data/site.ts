@@ -12,7 +12,7 @@ export function publicAsset(path: string) {
 export const profile = {
   fullName: "Francis Muthama Musau",
   greeting: "Hi, I'm Francis",
-  title: "Software Developer & Systems Thinker",
+  title: "I build ideas into technology.",
   headline:
     "I'm a Software Developer with a passion for systems thinking. I design and build full-stack platforms, automated data pipelines, and AI tools.",
   bio: "With a background in Computer Science and Data Analytics, I approach engineering through a systems thinking lens—connecting backend infrastructure, real-time data flows, and intuitive user experiences. I love community, growth, and intentional building.",

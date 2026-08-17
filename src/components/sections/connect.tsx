@@ -152,7 +152,7 @@ export function ConnectSection() {
               Let&apos;s build or <span className="italic text-accent">collaborate</span>.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
-              Whether you have a full-stack engineering challenge, automated data pipeline needs, or want to discuss systems architecture and hackathons—my inbox is open.
+              Whether you have a challenge, or want to discuss systems architecture and hackathons—my inbox is open.
             </p>
 
             <div className="mt-8 space-y-2 text-sm text-ink-muted dark:text-stone-300">

@@ -55,10 +55,10 @@ export function HeroSection() {
           {/* First Person Conversational Intro Paragraphs */}
           <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
             <p>
-              I am a Developer with a strong foundation in Computer Science and Data Science. I approach software by looking at the entire ecosystem connecting backend architecture, data pipelines, and clean frontend UX.
+              I am a technologist, problem solver and curious builder exploring the intersection of AI, software, product and innovation.
             </p>
             <p>
-              I am passionate about building technology, connecting people, and turning real-world problems into practical solutions.
+              I like finding problems worth solving, then bringing people together to turn ambitious ideas into solutions people can actually use.
             </p>
           </div>
 
