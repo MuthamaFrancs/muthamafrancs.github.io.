@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen overflow-hidden">
       {/* Full-Page Theme-Blended Doodle Wallpaper */}
-      <DoodleBackground variant="full" />
+      <DoodleBackground />
 
       <a
         href="#home"

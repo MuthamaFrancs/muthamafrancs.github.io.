@@ -7,7 +7,6 @@ import { profile } from "@/lib/data/site";
 import { ExternalLink } from "@/components/ui/external-link";
 import { HandDrawnUnderline } from "@/components/ui/hand-drawn-underline";
 import { useReducedMotionSafe } from "@/lib/hooks/use-reduced-motion-safe";
-import { DoodleBackground } from "@/components/ui/doodle-background";
 
 export function HeroSection() {
   const reduceMotion = useReducedMotionSafe();
@@ -18,8 +17,6 @@ export function HeroSection() {
       className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28"
       aria-labelledby="hero-heading"
     >
-      {/* Theme-Blended Line Art Doodle Background */}
-      <DoodleBackground variant="hero" />
 
       <motion.div
         variants={reduceMotion ? undefined : staggerContainer}
