@@ -6,10 +6,14 @@ import { TechArsenalSection } from "@/components/sections/tech-arsenal";
 import { CareerRoadmapSection } from "@/components/sections/career-roadmap";
 import { SideQuestsSection } from "@/components/sections/side-quests";
 import { ConnectSection } from "@/components/sections/connect";
+import { DoodleBackground } from "@/components/ui/doodle-background";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="relative min-h-screen overflow-hidden">
+      {/* Full-Page Theme-Blended Doodle Wallpaper */}
+      <DoodleBackground variant="full" />
+
       <a
         href="#home"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
@@ -17,7 +21,7 @@ export default function HomePage() {
         Skip to content
       </a>
       <FloatingNav />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <HeroSection />
         <ProjectsAchievementsSection />
         <TechArsenalSection />
@@ -26,6 +30,6 @@ export default function HomePage() {
         <ConnectSection />
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ function publicBasePath() {
   return process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
 }
 
-function publicAsset(path: string) {
+export function publicAsset(path: string) {
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${publicBasePath()}${p}`;
 }

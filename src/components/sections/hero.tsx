@@ -7,6 +7,7 @@ import { profile } from "@/lib/data/site";
 import { ExternalLink } from "@/components/ui/external-link";
 import { HandDrawnUnderline } from "@/components/ui/hand-drawn-underline";
 import { useReducedMotionSafe } from "@/lib/hooks/use-reduced-motion-safe";
+import { DoodleBackground } from "@/components/ui/doodle-background";
 
 export function HeroSection() {
   const reduceMotion = useReducedMotionSafe();
@@ -17,13 +18,8 @@ export function HeroSection() {
       className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28"
       aria-labelledby="hero-heading"
     >
-      {/* Low opacity dot grid background */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-dot-texture opacity-60 dark:opacity-30"
-        aria-hidden
-      />
-      {/* Soft top aura */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[360px] bg-gradient-to-b from-accent/[0.06] via-sage/[0.03] to-transparent dark:from-accent/10 dark:via-transparent" />
+      {/* Theme-Blended Line Art Doodle Background */}
+      <DoodleBackground variant="hero" />
 
       <motion.div
         variants={reduceMotion ? undefined : staggerContainer}
@@ -62,10 +58,10 @@ export function HeroSection() {
           {/* First Person Conversational Intro Paragraphs */}
           <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
             <p>
-              I am a Software Developer driven by systems thinking. With a background in Computer Science, I approach software by looking at the entire ecosystem—connecting backend architecture, data pipelines, and clean frontend UX.
+              I am a Developer with a strong foundation in Computer Science and Data Science. I approach software by looking at the entire ecosystem connecting backend architecture, data pipelines, and clean frontend UX.
             </p>
             <p>
-              I love community, growth, and intentional building.
+              I am passionate about building technology, connecting people, and turning real-world problems into practical solutions.
             </p>
           </div>
 
@@ -104,21 +100,30 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Photo Card */}
+        {/* Photo Card with Ambient Doodle Aura */}
         <motion.div
           variants={reduceMotion ? undefined : fadeIn}
           className="relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-md"
         >
-          <div className="glass-card relative aspect-[4/5] overflow-hidden p-3 shadow-warm-md">
+          {/* Subtle glowing backdrop halo blending accent & sage colors */}
+          <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-accent/25 via-sage/20 to-accent/15 blur-2xl opacity-70 dark:opacity-50 transition-opacity duration-500" />
+
+          <div className="glass-card group relative aspect-[4/5] overflow-hidden p-3 shadow-warm-md transition-all duration-500 hover:border-accent/40 dark:hover:border-accent/50">
             <div className="relative h-full w-full overflow-hidden rounded-2xl bg-stone-200 dark:bg-stone-800">
               <Image
                 src={profile.profileImage}
                 alt={`Portrait of ${profile.fullName}`}
                 fill
-                className="object-cover transition-transform duration-700 hover:scale-[1.02]"
+                className="object-cover transition-transform duration-700 hover:scale-[1.03]"
                 sizes="(max-width: 1024px) 100vw, 420px"
                 priority
               />
+
+              {/* Gentle bottom gradient badge on image */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-4 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <p className="text-xs font-medium tracking-wide">Francis Musau Muthama</p>
+                <p className="text-[11px] text-stone-300">Technology & AI Problem Solver</p>
+              </div>
             </div>
           </div>
         </motion.div>
