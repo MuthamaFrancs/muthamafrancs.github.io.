@@ -63,8 +63,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1C1917" },
     { media: "(prefers-color-scheme: light)", color: "#F5F1EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#1C1917" },
   ],
 };
 
@@ -74,9 +74,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${inter.variable}`}>
       <body
-        className="min-h-screen bg-stone-900 font-sans text-stone-100 antialiased selection:bg-accent/20 selection:text-accent"
+        className="min-h-screen bg-surface font-sans text-ink antialiased selection:bg-accent/20 selection:text-accent dark:bg-stone-900 dark:text-stone-100"
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
