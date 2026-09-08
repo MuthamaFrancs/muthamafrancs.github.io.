@@ -40,7 +40,7 @@ export function HeroSection() {
             className="font-serif text-4xl font-normal leading-[1.1] text-ink dark:text-white sm:text-5xl md:text-6xl"
           >
             Hi, I&apos;m{" "}
-            <span className="relative inline-block italic text-accent">
+            <span className="relative inline-block text-accent">
               Francis
               <HandDrawnUnderline />
             </span>
@@ -55,10 +55,10 @@ export function HeroSection() {
           {/* First Person Conversational Intro Paragraphs */}
           <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
             <p>
-              I am a technologist, problem solver and curious builder exploring the intersection of AI, software, product and innovation.
+              {profile.headline}
             </p>
             <p>
-              I like finding problems worth solving, then bringing people together to turn ambitious ideas into solutions people can actually use.
+              {profile.bio}
             </p>
           </div>
 
@@ -105,8 +105,7 @@ export function HeroSection() {
           {/* Subtle glowing backdrop halo blending accent & sage colors */}
           <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-accent/25 via-sage/20 to-accent/15 blur-2xl opacity-70 dark:opacity-50 transition-opacity duration-500" />
 
-          <div className="glass-card group relative aspect-[4/5] overflow-hidden p-3 shadow-warm-md transition-all duration-500 hover:border-accent/40 dark:hover:border-accent/50">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl bg-stone-200 dark:bg-stone-800">
+            <div className="relative aspect-square overflow-hidden rounded-full shadow-warm-md ring-1 ring-black/5 dark:ring-white/10">
               <Image
                 src={profile.profileImage}
                 alt={`Portrait of ${profile.fullName}`}
@@ -115,13 +114,6 @@ export function HeroSection() {
                 sizes="(max-width: 1024px) 100vw, 420px"
                 priority
               />
-
-              {/* Gentle bottom gradient badge on image */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-4 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <p className="text-xs font-medium tracking-wide">Francis Musau Muthama</p>
-                <p className="text-[11px] text-stone-300">Technology & AI Problem Solver</p>
-              </div>
-            </div>
           </div>
         </motion.div>
       </motion.div>

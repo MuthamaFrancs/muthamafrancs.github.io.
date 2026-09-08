@@ -22,24 +22,30 @@ const siteUrl =
   "https://muthamafrancs.github.io/portfolio/";
 
 const metadataBase = new URL(siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`);
+const faviconImage = new URL("favicon.png", metadataBase).href;
 const ogProfileImage = new URL(
-  "assets/images/profileyaalast.jpeg",
+  "assets/images/francis-musau-portfolio-image.png",
   metadataBase,
 ).href;
 
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "Francis Muthama — Software Developer & Systems Thinker",
+    default: "Francis Muthama — People-Centered Technologist",
     template: "%s · Francis Muthama",
   },
   description:
-    "Portfolio of Francis Muthama — Software Developer with a deep love for systems thinking. Full-stack development, Python data pipelines, and hackathon-winning products.",
+    "Portfolio of Francis Muthama — a people-centered technologist turning real-world problems into practical technology.",
   authors: [{ name: "Francis Muthama Musau" }],
+  icons: {
+    icon: [{ url: faviconImage, type: "image/png" }],
+    shortcut: [{ url: faviconImage, type: "image/png" }],
+    apple: [{ url: faviconImage, type: "image/png" }],
+  },
   openGraph: {
-    title: "Francis Muthama — Software Developer & Systems Thinker",
+    title: "Francis Muthama — People-Centered Technologist",
     description:
-      "Grounded, technically sharp portfolio showcasing full-stack systems, data engineering, and shipped projects.",
+      "A portfolio focused on building practical technology, useful systems, and community-centered products.",
     url: siteUrl,
     siteName: "Francis Muthama",
     locale: "en_KE",
@@ -53,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Francis Muthama — Software Developer & Systems Thinker",
+    title: "Francis Muthama — People-Centered Technologist",
     description:
-      "Software Developer & Systems Thinker · Full-stack platforms, Python data automation, hackathon wins, and community growth.",
+      "Building useful products across software, AI, data and product innovation.",
     images: [ogProfileImage],
   },
   robots: { index: true, follow: true },

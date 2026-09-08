@@ -38,10 +38,13 @@ export function ProjectsAchievementsSection() {
               id="projects-heading"
               className="mt-2 font-serif text-3xl font-normal text-ink dark:text-white md:text-5xl"
             >
-              Projects <span className="italic text-accent">&</span> achievements
+              Things I&apos;ve built
             </h2>
             <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
-              Take a look at some of the projects I have worked on.
+              Ideas are great. Making them useful is better.
+            </p>
+            <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
+              A selection of systems, experiments and products I&apos;ve built around real problems — from event safety and payments to data, automation and community technology.
             </p>
           </div>
 

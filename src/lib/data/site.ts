@@ -12,10 +12,9 @@ export function publicAsset(path: string) {
 export const profile = {
   fullName: "Francis Muthama Musau",
   greeting: "Hi, I'm Francis",
-  title: "I build ideas into technology.",
-  headline:
-    "I'm a Software Developer with a passion for systems thinking. I design and build full-stack platforms, automated data pipelines, and AI tools.",
-  bio: "With a background in Computer Science and Data Analytics, I approach engineering through a systems thinking lens—connecting backend infrastructure, real-time data flows, and intuitive user experiences. I love community, growth, and intentional building.",
+  title: "To People-Centered Technologist",
+  headline: "I turn people’s problems into technology that works.",
+  bio: "I'm a technologist, builder and problem solver working across software, AI, data and product innovation. I enjoy understanding how people work, finding the friction in their world, and bringing the right ideas, people and technology together to build something useful.",
   email: "francisfrancs02@gmail.com",
   phoneDisplay: "+254 769 892 579",
   phoneWa: "254769892579",
@@ -27,7 +26,7 @@ export const profile = {
   cvUrl:
     process.env.NEXT_PUBLIC_CV_URL ??
     "https://docs.google.com/document/d/1cGT19ZYfWyZloZDafufmEOyCONFTQTvW2Dmb8sLnISI/edit?usp=sharing",
-  profileImage: publicAsset("/assets/images/profileyaalast.jpeg"),
+  profileImage: publicAsset("/assets/images/francis-musau-portfolio-image.png"),
 } as const;
 
 export const navItems = [
@@ -35,7 +34,7 @@ export const navItems = [
   { id: "projects", label: "Projects" },
   { id: "tech", label: "Tech" },
   { id: "career", label: "Career" },
-  { id: "side-quests", label: "Side Quests" },
+  { id: "side-quests", label: "Beyond the Code" },
   { id: "connect", label: "Connect" },
 ] as const;
 
@@ -58,9 +57,9 @@ export const projects: Project[] = [
     slug: "ramani",
     title: "Ramani.ai",
     tagline: "Event safety & emergency coordination system",
-    problem: "Large public events suffer from delayed emergency dispatch and fragmented communication channels.",
-    built: "Co-developed an AI-powered event safety platform coordinating real-time responder dispatch and live incident maps.",
-    outcome: "Won 1st place in national hackathon and shipped a functional live MVP for event coordinators.",
+    problem: "The challenge: When something goes wrong at a large event, responders need to know what happened, where it happened, and who needs to act — quickly.",
+    built: "What we built: Co-developed an AI-powered event safety platform that connects incident reporting, responder coordination and live mapping into one operational workflow.",
+    outcome: "Outcome: 1st-place hackathon winner with a functional MVP demonstrating how technology can make emergency coordination faster and more connected.",
     description: "Problem: Large public events suffer from delayed emergency dispatch. Built: An AI-powered safety platform coordinating real-time responder dispatch. Outcome: Won 1st place at hackathon and launched live MVP.",
     tech: ["AI / ML", "Systems Design", "Next.js", "Hackathon Winner"],
     image: publicAsset("/assets/images/ramaniai.png"),
@@ -142,7 +141,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     title: "Web & Mobile Development",
-    subtitle: "Crafting intuitive, performant user interfaces",
+    subtitle: "Building technology people can actually use",
     tools: [
       { name: "React & Next.js", slug: "nextjs", note: "Frontend Framework" },
       { name: "Tailwind CSS", slug: "tailwindcss", note: "Styling" },
@@ -151,8 +150,8 @@ export const techCategories: TechCategory[] = [
     ],
   },
   {
-    title: "DevOps & Developer Tools",
-    subtitle: "Tooling and deployment workflows for shipping fast",
+    title: "Cloud, DevOps & Tools",
+    subtitle: "Getting ideas from the laptop into the real world",
     tools: [
       { name: "Git & GitHub", slug: "git", note: "Version Control" },
       { name: "Docker", slug: "docker", note: "Containerization" },
@@ -177,7 +176,7 @@ export const education = [
     period: "Jan 2018 – Apr 2022",
     detail: "Grade: A-",
   },
-] as const;
+];
 
 export type Certification = {
   name: string;
@@ -212,6 +211,16 @@ export const certifications: Certification[] = [
 
 export const experience = [
   {
+    role: "Technical Support",
+    company: "Daystar University",
+    companyHref: "https://www.daystar.ac.ke/",
+    period: "Hands-on support",
+    bullets: [
+      "Helping people get technology working when it matters.",
+      "Supported hardware, software, networks, access points and CCTV troubleshooting in real operational settings.",
+    ],
+  },
+  {
     role: "Data Analytics & Operations Attachee",
     company: "Easy Coach Ltd",
     companyHref: "https://easycoachkenya.com/",
@@ -245,24 +254,29 @@ export const experience = [
 
 export const sideQuests = [
   {
-    title: "Systems Thinking in Software",
-    body: "I approach software engineering as an interconnected system. Understanding how databases, API layers, and user interfaces react to real-world demands allows me to build solutions—that's why I LOVE markers and whiteboards.",
+    title: "Systems Thinker",
+    body: "I like seeing the whole picture. I enjoy understanding how seemingly separate pieces connect — people, processes, interfaces, APIs, databases and infrastructure. That's why you'll occasionally find me with a marker in my hand, turning a complicated problem into boxes and arrows on a whiteboard.",
     image: publicAsset("/assets/whiteboard_systems.jpg"),
     imageCaption: "System Architecture Whiteboarding",
   },
   {
-    title: "Community Growth & Tech Leadership",
-    body: "Having led as the PR for Daystar IT association, I learned that community is key for growth in tech and to build that I have surrounded myself with like-minded peers to steer me in this journey... RKO is that team for me.",
+    title: "Community Builder",
+    body: "Technology is better with people around it. Working in technology communities taught me that great ideas rarely happen in isolation. I've learned to bring people together, listen to different perspectives, communicate ideas clearly and create environments where people can contribute.",
     image: publicAsset("/assets/rko_team.png"),
     imageCaption: "The RKO Team",
   },
   {
-    title: "Hackathons & Shipping Under Pressure",
-    body: "There's a special rush to building a full MVP in 48 hours. Winning the M-Pesa 'Money in Motion' and national hackathons proved to me that focused systems thinking ships real solutions fast.",
+    title: "Hackathons & Building Under Pressure",
+    body: "Give me a problem and a deadline. There's something addictive about taking a vague problem, assembling a team and turning an idea into a working MVP before the clock runs out. Hackathons have taught me to move quickly, make decisions, collaborate under pressure and — most importantly — ship.",
+    youtubeId: "7GNGvlB66_o",
+    link: {
+      label: "Watch on YouTube ↗",
+      href: "https://youtu.be/7GNGvlB66_o?si=hSPbUeloTzABsJMe",
+    },
   },
   {
-    title: "Acting & Short Films",
-    body: "When I am not building systems, you will find me acting—being out there on your screens for short films and many other such sidequests.",
+    title: "Acting & Storytelling",
+    body: "Not every story needs to be written in code. When I'm not building systems, I sometimes find myself in front of a camera. Acting has taught me something surprisingly useful for technology: understanding people, reading situations and telling a story that others can connect with.",
     youtubeId: "7GNGvlB66_o",
     link: {
       label: "Watch on YouTube ↗",

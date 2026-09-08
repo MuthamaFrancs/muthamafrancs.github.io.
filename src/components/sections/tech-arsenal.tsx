@@ -24,10 +24,10 @@ export function TechArsenalSection() {
             id="tech-heading"
             className="mt-2 font-serif text-3xl font-normal text-ink dark:text-white md:text-5xl"
           >
-            Tech <span className="italic text-accent">&</span> practical skills
+            How I build
           </h2>
           <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
-            Here are some of the fields I have interacted with and the tools used in the process ...
+            I don't see technology as a collection of tools.
           </p>
         </header>
 

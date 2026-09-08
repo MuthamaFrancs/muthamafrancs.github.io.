@@ -149,10 +149,13 @@ export function ConnectSection() {
               id="connect-heading"
               className="mt-2 font-serif text-3xl font-normal text-ink dark:text-white md:text-5xl"
             >
-              Let&apos;s build or <span className="italic text-accent">collaborate</span>.
+              Let&apos;s make something <span className="italic text-accent">useful</span>.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
-              Whether you have a challenge, or want to discuss systems architecture and hackathons—my inbox is open.
+              Have a problem worth exploring?
+            </p>
+            <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
+              Building something and looking for a technical mind to collaborate with? Or simply want to talk technology, AI, product ideas or hackathons? I'm always open to a good conversation.
             </p>
 
             <div className="mt-8 space-y-2 text-sm text-ink-muted dark:text-stone-300">

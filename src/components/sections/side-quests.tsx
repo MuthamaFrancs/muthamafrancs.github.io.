@@ -27,10 +27,10 @@ export function SideQuestsSection() {
             id="side-quests-heading"
             className="mt-2 font-serif text-3xl font-normal text-ink dark:text-white md:text-5xl"
           >
-            Side <span className="italic text-accent">quests</span>
+            Beyond the code
           </h2>
           <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
-            Beyond the code repos and data models—the principles, hackathon risks, short films, and human moments that keep engineering creative.
+            The things that shape how I think, build and work with people.
           </p>
         </header>
 
