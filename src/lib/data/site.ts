@@ -268,11 +268,6 @@ export const sideQuests = [
   {
     title: "Hackathons & Building Under Pressure",
     body: "Give me a problem and a deadline. There's something addictive about taking a vague problem, assembling a team and turning an idea into a working MVP before the clock runs out. Hackathons have taught me to move quickly, make decisions, collaborate under pressure and — most importantly — ship.",
-    youtubeId: "7GNGvlB66_o",
-    link: {
-      label: "Watch on YouTube ↗",
-      href: "https://youtu.be/7GNGvlB66_o?si=hSPbUeloTzABsJMe",
-    },
   },
   {
     title: "Acting & Storytelling",
