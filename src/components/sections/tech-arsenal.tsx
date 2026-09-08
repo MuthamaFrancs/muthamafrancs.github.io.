@@ -27,7 +27,7 @@ export function TechArsenalSection() {
             How I build
           </h2>
           <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
-            I don't see technology as a collection of tools.
+            I don&apos;t see technology as a collection of tools.
           </p>
         </header>
 

@@ -22,7 +22,7 @@ export const profile = {
   githubUsername: "MuthamaFrancs",
   linkedin: "https://www.linkedin.com/in/muthama-francis-5b4b25210/",
   instagram:
-    process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/_m.sau/",
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/_francismusau/",
   cvUrl:
     process.env.NEXT_PUBLIC_CV_URL ??
     "https://docs.google.com/document/d/1cGT19ZYfWyZloZDafufmEOyCONFTQTvW2Dmb8sLnISI/edit?usp=sharing",

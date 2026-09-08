@@ -29,7 +29,7 @@ export function CareerRoadmapSection() {
             id="career-heading"
             className="mt-2 font-serif text-3xl font-normal text-ink dark:text-white md:text-5xl"
           >
-            Where I've been learning by doing
+            Where I&apos;ve been learning by doing
           </h2>
           <p className="mt-3 text-base text-ink-muted dark:text-stone-300 md:text-lg">
             My journey has moved between technology, data, community and operations — learning not only how to build systems, but how to understand the people and environments those systems serve.

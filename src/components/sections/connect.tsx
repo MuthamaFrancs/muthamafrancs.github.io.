@@ -155,7 +155,7 @@ export function ConnectSection() {
               Have a problem worth exploring?
             </p>
             <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-muted dark:text-stone-300 md:text-lg">
-              Building something and looking for a technical mind to collaborate with? Or simply want to talk technology, AI, product ideas or hackathons? I'm always open to a good conversation.
+              Building something and looking for a technical mind to collaborate with? Or simply want to talk technology, AI, product ideas or hackathons? I&apos;m always open to a good conversation.
             </p>
 
             <div className="mt-8 space-y-2 text-sm text-ink-muted dark:text-stone-300">
