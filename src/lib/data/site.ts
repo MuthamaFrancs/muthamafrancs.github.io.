@@ -12,7 +12,7 @@ export function publicAsset(path: string) {
 export const profile = {
   fullName: "Francis Muthama Musau",
   greeting: "Hi, I'm Francis",
-  title: "To People-Centered Technologist",
+  title: "People-Centered Technologist",
   headline: "I turn people’s problems into technology that works.",
   bio: "I'm a technologist, builder and problem solver working across software, AI, data and product innovation. I enjoy understanding how people work, finding the friction in their world, and bringing the right ideas, people and technology together to build something useful.",
   email: "francisfrancs02@gmail.com",

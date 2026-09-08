@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     apple: [{ url: faviconImage, type: "image/png" }],
   },
   openGraph: {
-    title: "Francis Muthama — People-Centered Technologist",
+    title: "Francis Muthama — A People-Centered Technologist",
     description:
       "A portfolio focused on building practical technology, useful systems, and community-centered products.",
     url: siteUrl,
